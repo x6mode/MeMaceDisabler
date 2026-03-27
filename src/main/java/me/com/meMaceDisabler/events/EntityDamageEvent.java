@@ -1,8 +1,8 @@
 package me.com.meMaceDisabler.events;
 
+import net.kyori.adventure.text.Component;
 import org.bukkit.Material;
-import org.bukkit.damage.DamageSource;
-import org.bukkit.damage.DamageType;
+import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -13,19 +13,17 @@ public class EntityDamageEvent implements Listener {
     @EventHandler
     public void PlayerDamagePlayer(EntityDamageByEntityEvent event) {
         if (!(event.getDamager() instanceof Player attacker)) return;
-        if (!(event.getEntity() instanceof Player victim)) return;
+        if (event.getEntity().getType() != EntityType.PLAYER) return;
 
-        ItemStack attackerMainHand = attacker.getActiveItem();
+        ItemStack attackerMainHand = attacker
+                .getInventory()
+                .getItemInMainHand();
 
         if (attackerMainHand.getType() == Material.MACE) {
-            double finalDamage = event.getFinalDamage();
-
-            DamageSource damageSource = DamageSource
-                    .builder(DamageType.MACE_SMASH)
-                    .build();
-
-            attacker.damage(finalDamage, damageSource);
-            victim.damage(finalDamage * 0.10, damageSource);
+            event.setCancelled(true);
+            attacker.sendActionBar(
+                    Component.text("§cБить булавой игроков запрещено")
+            );
         }
     }
 }
