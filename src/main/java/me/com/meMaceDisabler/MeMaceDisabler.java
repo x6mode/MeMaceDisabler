@@ -1,13 +1,15 @@
 package me.com.meMaceDisabler;
 
 import me.com.meMaceDisabler.events.EntityDamageEvent;
+import org.bukkit.Bukkit;
 import org.bukkit.plugin.java.JavaPlugin;
 
 public final class MeMaceDisabler extends JavaPlugin {
 
     @Override
     public void onEnable() {
-        getServer()
+        Bukkit
+                .getServer()
                 .getPluginManager()
                 .registerEvents(new EntityDamageEvent(), this);
 
