@@ -1,0 +1,6 @@
+name: MeMaceDisabler
+version: '1.0.0'
+main: me.com.meMaceDisabler.MeMaceDisabler
+api-version: '1.21'
+load: STARTUP
+authors: [ metaforza ]
